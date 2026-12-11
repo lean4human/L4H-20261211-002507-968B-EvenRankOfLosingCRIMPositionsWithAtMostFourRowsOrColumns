@@ -24,6 +24,30 @@
           "value": "BGK 猜想1断言每个必败局面的秩为偶数；本结果证明了其受限情形。\n\n由共轭对称，只需处理至多四行的情形。一至四行的情形可由一、二、三、四部分分类（后者即主定理）直接读出，逐一验证每个必败情形的秩为偶数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty position (rank 0) is included; exactly four rows/columns included.",
+        "correspondence": {
+          "conclusion": "$|r-\\lambda_1|$ is even.",
+          "correspondence": "Corollary 2 says a losing position with at most four rows or at most four columns has even rank |r−λ₁|; the Lean takes an arbitrary `IsPartitionList l` (positive, nonincreasing), scope `l.length ≤ 4 ∨ l.headI ≤ 4` (headI is λ₁ for a nonincreasing list, 0 for empty), hypothesis `crimLosing l`, and concludes evenness of the integer `natAbs`, avoiding truncated subtraction. Nothing is dropped or added; the empty partition is included with rank 0 as in the source's proof.",
+          "definitions": "CRIM moves and $\\mathcal P$ as in c1. For $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$, $r$ is the number of rows and $\\lambda_1$ the number of columns; rank is $|r-\\lambda_1|$ (0 for the empty partition).",
+          "hypotheses": "$\\lambda$ is a partition with at most four rows or at most four columns, and $\\lambda\\in\\mathcal P$.",
+          "reviewer": "site-review-jadqy26Vz9qJKOHLq7kbI2IRjUhhzinNLD-PeMCUxyI",
+          "scope": "Original curated target direct-4d28fa19e82e339ee3643560 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "CRIM and $\\mathcal P$ as in the four-part classification: positions are partitions, a move deletes one row or one column of the Young diagram, the player unable to move loses, and the empty partition is in $\\mathcal P$. The rank of $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$ is $|r-\\lambda_1|$ (0 for the empty partition), where $r$ is the number of rows and $\\lambda_1$ the number of columns. Statement: if $\\lambda\\in\\mathcal P$ has at most four rows or at most four columns, then $|r-\\lambda_1|$ is even."
+        },
+        "dependencies": "c1 together with the two- and three-part rows of $P^*$; conjugation symmetry of CRIM.",
+        "domains": "$\\lambda$ ranges over all integer partitions (including empty).",
+        "evidence": {
+          "audit_sha256": "ddbeee87939c7a732ddc68c1fee4e5d3ef78a143908e701ed8d187b9fc917880",
+          "owner_pull_request": 1,
+          "proposal_sha256": "193c69600c21415df848dba54d8e626a75c00063aaea064367987612e81568d6"
+        },
+        "nonvacuity": "$[2,2,2,1]\\in\\mathcal P$ has $r=4$, $\\lambda_1=2$; $[2,1]\\in\\mathcal P$ (two-part row of $P^*$).",
+        "preparer": "site-publication-cc8ca9f4c7eb593bc28951584f9a088812ce6473",
+        "reviewer": "site-review-jadqy26Vz9qJKOHLq7kbI2IRjUhhzinNLD-PeMCUxyI",
+        "source_sha256": "8023965f2addd8de1d4795b0633a68df040350752e1553add628cc4cf7cada33",
+        "target_digest": "690eb792cd8dee148a3680d62ebfbedbe2fdb8c48023906e83577b0d5a77d677"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "cc8ca9f4c7eb593bc28951584f9a088812ce6473",
         "sha256": "8023965f2addd8de1d4795b0633a68df040350752e1553add628cc4cf7cada33"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "690eb792cd8dee148a3680d62ebfbedbe2fdb8c48023906e83577b0d5a77d677"
     }
   }

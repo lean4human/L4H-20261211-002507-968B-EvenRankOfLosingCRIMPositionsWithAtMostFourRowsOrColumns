@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "CRIM and $\\mathcal P$ as in the four-part classification: positions are partitions, a move deletes one row or one column of the Young diagram, the player unable to move loses, and the empty partition is in $\\mathcal P$. The rank of $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$ is $|r-\\lambda_1|$ (0 for the empty partition), where $r$ is the number of rows and $\\lambda_1$ the number of columns. Statement: if $\\lambda\\in\\mathcal P$ has at most four rows or at most four columns, then $|r-\\lambda_1|$ is even.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- CRIM (note.tex, Section 1): a position is a partition, encoded as a list of\n-- positive parts in nonincreasing order. A move deletes one row (a part) or one\n-- column of the Young diagram and joins the remaining pieces.\n\n-- Deletion of column `j` (1-indexed): every row of length at least `j` loses\n-- one cell; rows that become empty are discarded.\ndef crimColDel (l : List ℕ) (j : ℕ) : List ℕ :=\n  (l.map fun x => if j ≤ x then x - 1 else x).filter (fun x => x ≠ 0)\n\n-- All followers: delete any row, or delete any column `1 ≤ j ≤ λ₁`.\ndef crimFollowers (l : List ℕ) : List (List ℕ) :=\n  ((List.range l.length).map fun i => l.eraseIdx i) ++\n  ((List.range' 1 (l.foldr max 0)).map fun j => crimColDel l j)\n\n-- Normal-play losing positions; fuel `l.sum` (number of cells) suffices since\n-- every move removes at least one cell.\ndef crimLosingAux : ℕ → List ℕ → Prop\n  | 0, _ => True\n  | n + 1, l => ∀ m ∈ crimFollowers l, ¬ crimLosingAux n m\n\ndef crimLosing (l : List ℕ) : Prop := crimLosingAux l.sum l\n\n-- A partition: positive parts in nonincreasing order.\ndef IsPartitionList (l : List ℕ) : Prop :=\n  l.Pairwise (fun x y => y ≤ x) ∧ ∀ x ∈ l, 0 < x\n\n-- Corollary 2: a losing position with at most four rows (r ≤ 4) or at most\n-- four columns (λ₁ ≤ 4) has even rank |r - λ₁|.\ndef wishpool_target_prop : Prop :=\n  ∀ l : List ℕ, IsPartitionList l → (l.length ≤ 4 ∨ l.headI ≤ 4) →\n    crimLosing l → Even (((l.length : ℤ) - (l.headI : ℤ)).natAbs)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cc8ca9f4c7eb593bc28951584f9a088812ce6473",
+  "reading": {
+    "en": {
+      "contribution": "By conjugation symmetry it suffices to treat at most four rows. The cases of one to four rows are read off from the one-, two-, three- and four-part classifications (the latter being the main theorem), checking in each losing case that the rank is even.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang; the stronger six-row version was proved earlier by Mehat (2026), Corollary 3. Conjecture 1 is due to Bašić–Gottlieb–Krnc.",
+      "motivation": "BGK Conjecture 1 predicts that every losing position has even rank; this proves the restricted case.",
+      "statement": "CRIM and $\\mathcal P$ as in the four-part classification: positions are partitions, a move deletes one row or one column of the Young diagram, the player unable to move loses, and the empty partition is in $\\mathcal P$. The rank of $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$ is $|r-\\lambda_1|$ (0 for the empty partition), where $r$ is the number of rows and $\\lambda_1$ the number of columns. Statement: if $\\lambda\\in\\mathcal P$ has at most four rows or at most four columns, then $|r-\\lambda_1|$ is even.",
+      "title": "Even rank of losing CRIM positions with at most four rows or columns"
+    },
+    "zh": {
+      "contribution": "由共轭对称，只需处理至多四行的情形。一至四行的情形可由一、二、三、四部分分类（后者即主定理）直接读出，逐一验证每个必败情形的秩为偶数。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明；更强的六行版本此前由 Mehat (2026) 在推论3中证明。猜想1由 Bašić–Gottlieb–Krnc 提出。",
+      "motivation": "BGK 猜想1断言每个必败局面的秩为偶数；本结果证明了其受限情形。",
+      "statement": "CRIM 与 $\\mathcal P$ 同四部分分类：局面为分拆，一步棋删去 Young 图的一行或一列，无法走棋者输，空分拆属于 $\\mathcal P$。$\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$ 的秩定义为 $|r-\\lambda_1|$（空分拆为0），其中 $r$ 为行数，$\\lambda_1$ 为列数。命题：若 $\\lambda\\in\\mathcal P$ 且至多有四行或至多有四列，则 $|r-\\lambda_1|$ 为偶数。",
+      "title": "行数或列数至多为四的 CRIM 必败局面的秩为偶数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-002507-968B-EvenRankOfLosingCRIMPositionsWithAtMostFourRowsOrColumns",
+  "review_scope": {
+    "boundary_cases": "The empty position (rank 0) is included; exactly four rows/columns included.",
+    "correspondence": {
+      "conclusion": "$|r-\\lambda_1|$ is even.",
+      "correspondence": "Corollary 2 says a losing position with at most four rows or at most four columns has even rank |r−λ₁|; the Lean takes an arbitrary `IsPartitionList l` (positive, nonincreasing), scope `l.length ≤ 4 ∨ l.headI ≤ 4` (headI is λ₁ for a nonincreasing list, 0 for empty), hypothesis `crimLosing l`, and concludes evenness of the integer `natAbs`, avoiding truncated subtraction. Nothing is dropped or added; the empty partition is included with rank 0 as in the source's proof.",
+      "definitions": "CRIM moves and $\\mathcal P$ as in c1. For $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$, $r$ is the number of rows and $\\lambda_1$ the number of columns; rank is $|r-\\lambda_1|$ (0 for the empty partition).",
+      "hypotheses": "$\\lambda$ is a partition with at most four rows or at most four columns, and $\\lambda\\in\\mathcal P$.",
+      "reviewer": "site-review-jadqy26Vz9qJKOHLq7kbI2IRjUhhzinNLD-PeMCUxyI",
+      "scope": "Original curated target direct-4d28fa19e82e339ee3643560 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "CRIM and $\\mathcal P$ as in the four-part classification: positions are partitions, a move deletes one row or one column of the Young diagram, the player unable to move loses, and the empty partition is in $\\mathcal P$. The rank of $\\lambda=[\\lambda_1,\\ldots,\\lambda_r]$ is $|r-\\lambda_1|$ (0 for the empty partition), where $r$ is the number of rows and $\\lambda_1$ the number of columns. Statement: if $\\lambda\\in\\mathcal P$ has at most four rows or at most four columns, then $|r-\\lambda_1|$ is even."
+    },
+    "dependencies": "c1 together with the two- and three-part rows of $P^*$; conjugation symmetry of CRIM.",
+    "domains": "$\\lambda$ ranges over all integer partitions (including empty).",
+    "nonvacuity": "$[2,2,2,1]\\in\\mathcal P$ has $r=4$, $\\lambda_1=2$; $[2,1]\\in\\mathcal P$ (two-part row of $P^*$).",
+    "preparer": "site-publication-cc8ca9f4c7eb593bc28951584f9a088812ce6473",
+    "reviewer": "site-review-jadqy26Vz9qJKOHLq7kbI2IRjUhhzinNLD-PeMCUxyI",
+    "source_sha256": "8023965f2addd8de1d4795b0633a68df040350752e1553add628cc4cf7cada33",
+    "target_digest": "690eb792cd8dee148a3680d62ebfbedbe2fdb8c48023906e83577b0d5a77d677"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 240–241",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang; the stronger six-row version was proved earlier by Mehat (2026), Corollary 3. Conjecture 1 is due to Bašić–Gottlieb–Krnc.",
+    "revision": "cc8ca9f4c7eb593bc28951584f9a088812ce6473",
+    "sha256": "8023965f2addd8de1d4795b0633a68df040350752e1553add628cc4cf7cada33"
+  },
+  "source_digest": "8023965f2addd8de1d4795b0633a68df040350752e1553add628cc4cf7cada33",
+  "sources": {
+    "README.md": {
+      "sha256": "8023965f2addd8de1d4795b0633a68df040350752e1553add628cc4cf7cada33"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- CRIM (note.tex, Section 1): a position is a partition, encoded as a list of\n-- positive parts in nonincreasing order. A move deletes one row (a part) or one\n-- column of the Young diagram and joins the remaining pieces.\n\n-- Deletion of column `j` (1-indexed): every row of length at least `j` loses\n-- one cell; rows that become empty are discarded.\ndef crimColDel (l : List ℕ) (j : ℕ) : List ℕ :=\n  (l.map fun x => if j ≤ x then x - 1 else x).filter (fun x => x ≠ 0)\n\n-- All followers: delete any row, or delete any column `1 ≤ j ≤ λ₁`.\ndef crimFollowers (l : List ℕ) : List (List ℕ) :=\n  ((List.range l.length).map fun i => l.eraseIdx i) ++\n  ((List.range' 1 (l.foldr max 0)).map fun j => crimColDel l j)\n\n-- Normal-play losing positions; fuel `l.sum` (number of cells) suffices since\n-- every move removes at least one cell.\ndef crimLosingAux : ℕ → List ℕ → Prop\n  | 0, _ => True\n  | n + 1, l => ∀ m ∈ crimFollowers l, ¬ crimLosingAux n m\n\ndef crimLosing (l : List ℕ) : Prop := crimLosingAux l.sum l\n\n-- A partition: positive parts in nonincreasing order.\ndef IsPartitionList (l : List ℕ) : Prop :=\n  l.Pairwise (fun x y => y ≤ x) ∧ ∀ x ∈ l, 0 < x\n\n-- Corollary 2: a losing position with at most four rows (r ≤ 4) or at most\n-- four columns (λ₁ ≤ 4) has even rank |r - λ₁|.\ndef wishpool_target_prop : Prop :=\n  ∀ l : List ℕ, IsPartitionList l → (l.length ≤ 4 ∨ l.headI ≤ 4) →\n    crimLosing l → Even (((l.length : ℤ) - (l.headI : ℤ)).natAbs)\n",
+    "state": "preparing",
+    "target_digest": "690eb792cd8dee148a3680d62ebfbedbe2fdb8c48023906e83577b0d5a77d677"
+  },
+  "target_id": "proposition"
+}
