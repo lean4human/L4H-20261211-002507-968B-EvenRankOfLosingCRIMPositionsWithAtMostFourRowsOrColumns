@@ -1,3 +1,19 @@
+# Even rank of losing CRIM positions with at most four rows or columns
+
+## Original statement
+
+CRIM and $\mathcal P$ as in the four-part classification: positions are partitions, a move deletes one row or one column of the Young diagram, the player unable to move loses, and the empty partition is in $\mathcal P$. The rank of $\lambda=[\lambda_1,\ldots,\lambda_r]$ is $|r-\lambda_1|$ (0 for the empty partition), where $r$ is the number of rows and $\lambda_1$ the number of columns. Statement: if $\lambda\in\mathcal P$ has at most four rows or at most four columns, then $|r-\lambda_1|$ is even.
+
+## Source or original work
+
+The cited manuscript, version 2.
+
+## Definitions and assumptions
+
+$\lambda$ is a partition with at most four rows or at most four columns, and $\lambda\in\mathcal P$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
